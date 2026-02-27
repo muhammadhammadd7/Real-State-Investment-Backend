@@ -1,4 +1,4 @@
-import mysql from 'mysql2/promise';
+const mysql = require("mysql2/promise");
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
@@ -15,14 +15,14 @@ const pool = mysql.createPool({
  * @returns {Promise<boolean>}
  * @throws {Error} If connection fails
  */
-export async function testConnection() {
+async function testConnection() {
   const conn = await pool.getConnection();
   try {
-    await conn.execute('SELECT 1');
+    await conn.execute("SELECT 1");
     return true;
   } finally {
     conn.release();
   }
 }
 
-export { pool };
+module.exports = { testConnection, pool };

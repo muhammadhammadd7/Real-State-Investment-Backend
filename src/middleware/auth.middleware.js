@@ -1,19 +1,19 @@
-import jwt from 'jsonwebtoken';
+const jwt = require("jsonwebtoken");
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
 if (!JWT_SECRET) {
-  throw new Error('JWT_SECRET environment variable is required');
+  throw new Error("JWT_SECRET environment variable is required");
 }
 
 /**
  * Protect routes: verify JWT and attach req.user.
  * On missing/invalid token, passes an error to error middleware.
  */
-export function authMiddleware(req, res, next) {
+function authMiddleware(req, res, next) {
   const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    const err = new Error('Authentication required');
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    const err = new Error("Authentication required");
     err.statusCode = 401;
     return next(err);
   }
@@ -27,3 +27,5 @@ export function authMiddleware(req, res, next) {
     next(e);
   }
 }
+
+module.exports = { authMiddleware };

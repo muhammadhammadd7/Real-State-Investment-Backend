@@ -1,22 +1,22 @@
-import { body } from 'express-validator';
-import { Router } from 'express';
-import { asyncHandler } from '../utils/asyncHandler.js';
-import { authMiddleware } from '../middleware/auth.middleware.js';
-import { uploadAnalysisSheets } from '../middleware/upload.middleware.js';
-import * as analysisController from '../controllers/analysis.controller.js';
+const { body } = require("express-validator");
+const { Router } = require("express");
+const { asyncHandler } = require("../utils/asyncHandler");
+const { authMiddleware } = require("../middleware/auth.middleware");
+const { uploadAnalysisSheets } = require("../middleware/upload.middleware");
+const analysisController = require("../controllers/analysis.controller");
 
 const router = Router();
 
 const analyzeValidation = [
-  body('prompt').trim().notEmpty().withMessage('Prompt is required'),
+  body("prompt").trim().notEmpty().withMessage("Prompt is required"),
 ];
 
 router.post(
-  '/analyze',
+  "/analyze",
   authMiddleware,
   uploadAnalysisSheets,
   analyzeValidation,
-  asyncHandler(analysisController.analyze)
+  asyncHandler(analysisController.analyze),
 );
 
-export default router;
+module.exports = router;

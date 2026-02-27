@@ -2,7 +2,6 @@
   "name": "real-state-investement-backend",
   "version": "1.0.0",
   "description": "Production-ready Node.js backend with Express, MySQL, JWT auth, and CSV auction analysis with OpenAI",
-  "type": "module",
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",

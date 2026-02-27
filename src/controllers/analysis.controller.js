@@ -1,12 +1,12 @@
-import { validationResult } from 'express-validator';
-import * as csvService from '../services/csv.service.js';
-import * as openaiService from '../services/openai.service.js';
+const { validationResult } = require("express-validator");
+const csvService = require("../services/csv.service");
+const openaiService = require("../services/openai.service");
 
 function runValidation(req, next) {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const err = new Error('Validation failed');
-    err.type = 'validation';
+    const err = new Error("Validation failed");
+    err.type = "validation";
     err.errors = errors.array();
     return next(err);
   }
@@ -17,7 +17,7 @@ function runValidation(req, next) {
  * POST /api/analyze
  * Expects multipart: previousAuctionSheet, latestAuctionSheet (CSV files), prompt (text).
  */
-export async function analyze(req, res, next) {
+async function analyze(req, res, next) {
   const files = req.files || {};
   const previousFile = files.previousAuctionSheet?.[0];
   const latestFile = files.latestAuctionSheet?.[0];
@@ -26,7 +26,8 @@ export async function analyze(req, res, next) {
   if (!previousFile || !latestFile) {
     return res.status(400).json({
       success: false,
-      message: 'Both previousAuctionSheet and latestAuctionSheet CSV files are required.',
+      message:
+        "Both previousAuctionSheet and latestAuctionSheet CSV files are required.",
     });
   }
 
@@ -38,9 +39,15 @@ export async function analyze(req, res, next) {
       csvService.parseCsv(latestFile.buffer),
     ]);
 
-    const result = await openaiService.analyze(previousData, latestData, prompt || '');
+    const result = await openaiService.analyze(
+      previousData,
+      latestData,
+      prompt || "",
+    );
     return res.json(result);
   } catch (e) {
     next(e);
   }
 }
+
+module.exports = { analyze };
